@@ -55,6 +55,7 @@ The code is organized as follows in the <em>src</em> directory:
 - <em>SVM_classification.py</em>: it performs the Support Vector Machine experiments.
 - <em>feature_extractor.py</em>: it extract the features for the SVM experiments.
 - <em>main.py</em>
+
 The experiment can be done by running the following command with the required parameters (in the example, SVM experiment on the MedLatin dataset with BFs, DVMA and SQ features):<br>
 
 `python main.py -dataset_name MedLatin -learner svm -DVMA True -DVSA False -DVEX False -DVL2 False -SQ True`
