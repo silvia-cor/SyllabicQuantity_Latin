@@ -1,9 +1,9 @@
 # Syllabic Quantity Patterns as Rhythmic Features for Latin Authorship Attribution
-This is the code to reproduce the experiments in the article: <br>
-Corbara, S., Moreo, A., & Sebastiani, F. (2023). Syllabic quantity patterns as rhythmic features for Latin authorship attribution. <em>Journal of the Association for Information Science and Technology</em>, 74(1), 128-141.
+This repository contains the code to reproduce the experiments in the article: <br>
+Corbara, S., Moreo, A., & Sebastiani, F. (2023). [Syllabic quantity patterns as rhythmic features for Latin authorship attribution](https://doi.org/10.1002/asi.24660). <em>Journal of the Association for Information Science and Technology</em>, 74(1), 128-141.
 
 ## Abstract
-Within the Latin (and ancient Greek) production, it is well known that peculiar metric schemes were followed not only in poetic compositions, but also in many prose works. Such metric patterns were based on <em>syllabic quantity</em>, i.e., on on the length of the involved syllables (which can be long or short), and there is much evidence suggesting that certain authors held a preference for certain rhythmic schemes over others.
+Within the Latin (and ancient Greek) production, it is well known that peculiar metric schemes were followed not only in poetic compositions, but also in many prose works. Such metric patterns were based on <em>syllabic quantity</em>, i.e., on the length of the involved syllables (which can be long or short), and there is much evidence suggesting that certain authors held a preference for certain rhythmic schemes over others.
 
 In this project, we investigate the possibility to employ syllabic quantity as a base to derive rhythmic features for the task of computational Authorship Attribution of Latin prose texts. We test the impact of these features on the attribution task when combined with other topic-agnostic features, employing three datasets and two different learning algorithms.
 
@@ -23,16 +23,16 @@ University of Zurich, and in particular its sub-section called <em>Latinitas ant
 - <strong>MedLatin</strong>. The texts can be downloaded from the following [link](https://zenodo.org/record/3903296#.YR_aN1uxXys). Originally, the texts were divided into two datasets, but we combine them together. Note that we exclude the texts from the collection of Petrus de Boateriis, since it is a miscellanea of authors. We delete the quotations from other authors and the insertions in languages other than Latin, marked in the texts.
 
 The documents are automatically pre-processed in order to clean them from external information and noise. In particular, headings, editors' notes and other meta-information are deleted where present. Symbols (such as asterisks or parentheses) and Arabic numbers are deleted as well. Punctuation marks are normalized: every occurrence of question and exclamation points, semicolons, colons and suspension points are exchanged with a single point, while commas are deleted. The text is
-finally lower-cased and normalized: the character <em>v</em> is exchanged with the character <em>u</em> and the character <em>j</em> with the character <em>i</em>, and every stressed vowels is exchanged with the corresponding non-stressed vowel. As a final step, each text is divided into sentences, where a sentence is made of at least 5 distinct words (shorter sentences are attached to the next sentence in the sequence, or the previous one in case it is the last one in the document). This allows to create the fragments that ultimately form the training, validation and and test sets for the algorithms. In particular, each fragment is made of 10 consecutive, non-overlapping sentences.
+finally lower-cased and normalized: the character <em>v</em> is exchanged with the character <em>u</em> and the character <em>j</em> with the character <em>i</em>, and every stressed vowel is exchanged with the corresponding non-stressed vowel. As a final step, each text is divided into sentences, where a sentence is made of at least 5 distinct words (shorter sentences are attached to the next sentence in the sequence, or the previous one in case it is the last one in the document). This allows to create the fragments that ultimately form the training, validation and test sets for the algorithms. In particular, each fragment is made of 10 consecutive, non-overlapping sentences.
 
 ## Experiments
 In order to transform the Latin texts into the corresponding syllabic quantity (<strong>SQ</strong>) encoding, we employ the prosody library available on the [Classical LanguageToolKit](http://cltk.org/).
 
-We also experiment with the four Distortion Views presented by [Stamatatos](https://asistdl.onlinelibrary.wiley.com/doi/full/10.1002/asi.23968?casa_token=oK9_O2SOpa8AAAAA%3ArLsIRzk4IhphR7czaG6BZwLmhh9mk4okCj--kXOJolp1T70XzOXwOw-4vAOP8aLKh-iOTar1mq8nN3B7), which, given a list <em>Fw</em> of function words, are:
+We also experiment with the four Distortion Views presented by [Stamatatos](https://asistdl.onlinelibrary.wiley.com/doi/full/10.1002/asi.23968), which, given a list <em>Fw</em> of function words, are:
 - <strong>Distorted View – Multiple Asterisks (DVMA)</strong>: every word not included in <em>Fw</em> is masked by replacing each of its characters with an asterisk.
 - <strong>Distorted View – Single Asterisk (DVSA)</strong>: every word not included in <em>Fw</em> is masked by replacing it with a single asterisk.
-- <strong>Distorted View – Exterior Characters (DVEX)</strong>: every word not included in <em>Fw</em> is masked by replacing each of its characters with an asterisk, except the first and last one.</li>
- <strong>Distorted View – Last 2 (DVL2)</strong>: every word not included in <em>Fw</em> is masked by replacing each of its characters with an asterisk, except the last two characters.
+- <strong>Distorted View – Exterior Characters (DVEX)</strong>: every word not included in <em>Fw</em> is masked by replacing each of its characters with an asterisk, except the first and last one.
+- <strong>Distorted View – Last 2 (DVL2)</strong>: every word not included in <em>Fw</em> is masked by replacing each of its characters with an asterisk, except the last two characters.
 
 Henceforth, we obtain 5 different encodings for each document. From these, we can extract different features and experiment with them through combination. Moreover, we employ a set of features that do not originate from a distortion method, so that we have a common base for each classifier. We call it <strong>BaseFeatures</strong> (BFs) and it's made of: function words, word lengths, sentence lengths and POS-tags. 
 
@@ -40,7 +40,7 @@ We experiment with two different learning methods: Support Vector Machine and Ne
 
 For the former, we compute the TfIdf of the character n-grams in various ranges, extracted from the various encodings of the text, which we concatenate to BaseFeatures, and feed the resulting features matrix to a LinearSVC implemented in the [scikit-learn package](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html).
 
-For the latter, we compute various parallel, identical branches, each one processing a single encoding or the Bfs matrix, finally combining the different outputs into a single decision layer. The network is implemented with the [PyTorch package](https://pytorch.org/). Each branch outputs a matrix of probabilities, which are stacked together, and an average-pooling operation is applied in order to obtain the average value of the decisions of the different branches. The final decision is obtained through a final dense layer applying a softmax (for training) or argmax (for testing) operation over the classes probabilities. The training of the network is conducted with the traditional backpropagation method; we employ cross-entropy as the loss function and the Adam optimizer.
+For the latter, we compute various parallel, identical branches, each one processing a single encoding or the BFs matrix, finally combining the different outputs into a single decision layer. The network is implemented with the [PyTorch package](https://pytorch.org/). Each branch outputs a matrix of probabilities, which are stacked together, and an average-pooling operation is applied in order to obtain the average value of the decisions of the different branches. The final decision is obtained through a final dense layer applying a softmax (for training) or argmax (for testing) operation over the classes probabilities. The training of the network is conducted with the traditional backpropagation method; we employ cross-entropy as the loss function and the Adam optimizer.
 
 We employ the macro-F1 and micro-F1 as measures in order to assess the performance of the methods. For each method employing SQ-based features, we compute the statistical significance against its baseline (the same method without SQ-based features); to this aim, we employ the McNemar's paired non-parametric statistical hypothesis test, taking $0.05$ as significance value.
 
@@ -50,10 +50,10 @@ We employ the macro-F1 and micro-F1 as measures in order to assess the performan
 The code is organized as follows in the <em>src</em> directory:
 - <strong>NN_models</strong>: the directory contains the code to build the Neural Networks tried in the project, one file for each architecture. The one used in the project is in the file <em>NN_cnn_shallow_ensemble.py</em>.
 - <strong>dataset_prep</strong>: the directory contains the code to preprocess the various dataset employed in the project. The file <em>NN_dataloader.py</em> prepares the data to be processed for the Neural Network.
-- <strong>general</strong>: the directory contains: a) <em>helpers.py</em>, with various functions useful for the current project; b) <em>significance.py</em>, with the code for the significance test; c) <em>utils.py</em>, with more comme useful functions; d) <em>visualization.py</em>, with functions for drawing graphics and similar.
+- <strong>general</strong>: the directory contains: a) <em>helpers.py</em>, with various functions useful for the current project; b) <em>significance.py</em>, with the code for the significance test; c) <em>utils.py</em>, with more commonly useful functions; d) <em>visualization.py</em>, with functions for drawing graphics and similar.
 - <em>NN_classification.py</em>: it performs the Neural Networks experiments.
 - <em>SVM_classification.py</em>: it performs the Support Vector Machine experiments.
-- <em>feature_extractor.py</em>: it extract the features for the SVM experiments.
+- <em>feature_extractor.py</em>: it extracts the features for the SVM experiments.
 - <em>main.py</em>
 
 The experiment can be done by running the following command with the required parameters (in the example, SVM experiment on the MedLatin dataset with BFs, DVMA and SQ features):<br>
