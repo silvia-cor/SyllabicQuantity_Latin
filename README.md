@@ -58,4 +58,6 @@ The code is organized as follows in the <em>src</em> directory:
 
 The experiment can be done by running the following command with the required parameters (in the example, SVM experiment on the MedLatin dataset with BFs, DVMA and SQ features):<br>
 
-```python main.py -dataset_name MedLatin -learner svm -DVMA True -DVSA False -DVEX False -DVL2 False -SQ True```
+```shell
+python main.py -dataset_name MedLatin -learner svm -DVMA True -DVSA False -DVEX False -DVL2 False -SQ True
+```
